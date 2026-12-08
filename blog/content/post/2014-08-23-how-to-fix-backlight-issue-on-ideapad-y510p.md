@@ -21,7 +21,7 @@ dimmed. I tried all instructions from top google hits for all possible
 configurations of keywords `linux`, `y510p`, `backlight issue`, etc.
 
 Especially I tried all methods from
-[Arch Wiki](https://wiki.archlinux.org/index.php/Intel_graphics#Backlight_is_not_adjustable).
+[Arch Wiki](https://wiki.archlinux.org/title/Intel_graphics#Backlight_is_not_adjustable).
 
 Finally I found solution, by greping `modinfo` for my Intel graphics card:
 
