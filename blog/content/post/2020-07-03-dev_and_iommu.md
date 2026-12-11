@@ -216,8 +216,9 @@ printing through UART probably delays execution long enough already.
 
 The following tests were run on apu2, Fam17h does not support (or disables?)
 legacy ISA DMA. They use a variation of what is described under memory to memory
-DMA [here](http://www.osdever.net/tutorials/view/how-to-program-the-dma). Code
-for the final test can be found
+DMA
+[here](https://web.archive.org/web/20250811195319/http://www.osdever.net/tutorials/view/how-to-program-the-dma).
+Code for the final test can be found
 [here](https://github.com/3mdeb/landing-zone/tree/test_iommu).
 
 As a proof that **SLB DEV-like protection works** we took the fact that IOMMU is

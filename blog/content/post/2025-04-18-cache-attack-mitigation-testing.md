@@ -437,4 +437,4 @@ firmware security and optimization, be sure to sign up for our newsletter:
 [^computer-organization-and-design]: Patterson, David A., and John L. Hennessy.
     Computer Organization and Design. 5th ed., Morgan Kaufmann, 2015.
 [^crosscon-spec]: [D2.3 CROSSCON Open Specification ‐
-    Final](https://crosscon.eu/library/deliverables)
+    Final](https://crosscon.eu/library/deliverables.html)
