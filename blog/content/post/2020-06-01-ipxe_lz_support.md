@@ -173,7 +173,8 @@ Command line for target iPXE image can be appended to the line above after the
 URL. You can use `chain (...)/ipxe.lkrn shell` to skip the `Press Ctrl-B` line.
 In theory, you can also pass instructions to connect to the network and download
 final image(s) or menu script this way (`dhcp net0 && chain ...`), but it would
-require [special escaping](https://forum.ipxe.org/showthread.php?tid=15136),
+require [special
+escaping](https://web.archive.org/web/20251112000352/https://forum.ipxe.org/showthread.php?tid=15136),
 otherwise the ampersands would be treated as AND for `chain` in the first iPXE's
 shell, not in the second one.
 

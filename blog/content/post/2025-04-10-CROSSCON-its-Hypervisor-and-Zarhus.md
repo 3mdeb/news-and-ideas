@@ -80,7 +80,7 @@ used to achieve what is mentioned above:
 
 The [CROSSCON project's website](https://crosscon.eu/) is a good resource for
 learning about the project's goals. The
-[use-cases page](https://crosscon.eu/use-cases) contains a great overview of
+[use-cases page](https://crosscon.eu/use-cases.html) contains a great overview of
 the exact features that the stack has, including it's security and quality of
 life applications.
 

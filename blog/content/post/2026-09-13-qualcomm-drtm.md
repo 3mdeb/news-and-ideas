@@ -246,7 +246,7 @@ compatible DRTM implementation nonetheless.
 [o6]: https://radxa.com/products/orion/o6/
 [o6-docs]: https://docs.radxa.com/en/orion/o6
 [o6-edk-blobs]: https://github.com/radxa/edk2-non-osi
-[sky1-tf-a]: https://github.com/cixtech/cix_opensource__arm-trusted-firmware/tree/cix_p1_k6.6_2025q3_tfa_open_dev/plat/cix/sky1
+[sky1-tf-a]: https://web.archive.org/web/20260312035838/https://github.com/cixtech/cix_opensource__arm-trusted-firmware
 [tf-a]: https://github.com/ARM-software/arm-trusted-firmware/
 [rk3588]: https://rockchips.net/product/rk3588/
 [rk3588-board]: https://shop.geniatech.com/product/rk3588-board/
