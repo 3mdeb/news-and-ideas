@@ -75,6 +75,6 @@ REGEXP (((https?|ftp|gopher)://|(mailto|file|news):)[^? "]+|(www|web|w3).[-a-z0-
 Chromium is my browser of choice but you can use firefox, lynx or anything you
 want.
 
-[1]: http://www.lunar-linux.org/mutt-sidebar/
+[1]: https://web.archive.org/web/20180725235053/http://www.lunar-linux.org/mutt-sidebar/
 [2]: /img/mutt-screenshot.png
 [3]: http://www.mutt.org/doc/manual/#urlview
