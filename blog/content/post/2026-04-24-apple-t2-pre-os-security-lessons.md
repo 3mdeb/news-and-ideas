@@ -30,6 +30,14 @@ categories:
 
 ---
 
+> **EDIT (2026-12-17):** Updated the abbreviation for _Secure Enclave
+> Processor_ from `SE` to `SEP` across the text and both boot-chain diagrams,
+> avoiding confusion with `SE` (_Secure Element_, the separate smartcard chip
+> used for Apple Wallet). Thank you to
+> [Xeno Kovah](https://infosec.exchange/@xenokovah)
+> ([Dark Mentor LLC](https://darkmentor.com/)) for catching this and sharing
+> the feedback.
+
 ## Introduction
 
 Apple published the most comprehensive platform security documentation in the
@@ -97,7 +105,7 @@ equivalent designs on x86. The same boot-chain principles carry forward
 into M-series; only the packaging changes.
 
 T2 contains two processors: an ARMv8.1-A 64-bit application processor and an
-ARMv7-A 32-bit Secure Enclave Processor. It has its own AES engine for
+ARMv7-A 32-bit Secure Enclave Processor (SEP). It has its own AES engine for
 decrypting the system SSD on the fly. The encryption keys are derived from
 chip-unique UID/GID fuses inside T2 and never leave the Secure Enclave, so
 an SSD physically removed from a T2 Mac cannot be decrypted in a PC or in
@@ -117,7 +125,7 @@ The components within the Secure Enclave subsystem:
   (unique per device, fused at manufacturing) and GID (shared per
   SoC generation)
 - **Public Key Accelerator (PKA)** handles RSA and ECC operations
-- **Secure Enclave Processor** is the dedicated CPU that runs
+- **Secure Enclave Processor (SEP)** is the dedicated CPU that runs
   sepOS, an [L4-based microkernel][l4-microkernel]
 - **Memory Protection Engine** encrypts all communication between
   the Secure Enclave and external memory with ephemeral keys
@@ -162,9 +170,9 @@ on every platform where hardware remains stable without it.
     <img src="/img/tc3028_ap_boot_chain.svg"
       alt="AP Boot Chain" style="max-width: 48%">
     <img src="/img/tc3028_se_boot_chain.svg"
-      alt="SE Boot Chain" style="max-width: 48%">
+      alt="SEP Boot Chain" style="max-width: 48%">
   </div>
-  <figcaption>AP boot chain (green, left) and SE boot chain
+  <figcaption>AP boot chain (green, left) and SEP boot chain
     (blue, right) running in parallel. 3mdeb diagrams based on
     <a href="https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf">
     Apple Platform Security Guide</a>.</figcaption>
@@ -203,7 +211,7 @@ attack surface.
 **iBoot** is the first mutable code in the boot chain. It handles hardware
 initialization (memory controller, display, storage) and updates Boot
 Progress Registers to signal boot mode to the Secure Enclave. It assigns a
-memory region for the SE and sends sepOS for verification, then loads and
+memory region for the SEP and sends sepOS for verification, then loads and
 verifies the kernel.
 
 On iOS 14+, Apple modified the C compiler toolchain to build iBoot with
@@ -222,7 +230,7 @@ was historically targeted by exploits. Unlike Boot ROM vulnerabilities,
 iBoot issues can be patched via software updates, so they do not
 persist across releases.
 
-**The Secure Enclave chain** runs in parallel: SE Boot ROM configures SCIP
+**The Secure Enclave chain** runs in parallel: SEP Boot ROM configures SCIP
 (System Coprocessor Integrity Protection), initializes the Memory Protection
 Engine, receives sepOS, verifies it, and executes. SCIP is configured before
 receiving sepOS, providing coprocessor isolation. When SCIP is configured
@@ -252,7 +260,7 @@ boot, full access after user authentication.
 Physical access during recovery or update is a common attack vector: the
 attacker forces the device into DFU or recovery and asks the Secure Enclave
 to release keys under those semantics. BPR are set by immutable Boot ROM
-(for DFU) or verified iBoot (for recovery), so the SE can tell which mode
+(for DFU) or verified iBoot (for recovery), so the SEP can tell which mode
 a given boot actually entered and refuses to release keys for classes that
 are out of scope. The x86 equivalent is TPM PCR values: boot state determines
 what secrets are accessible. PCR-based LUKS sealing is the direct analog.
